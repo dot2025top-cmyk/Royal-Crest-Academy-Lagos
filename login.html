@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Royal Crest Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#071b3a,#164b83);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-box{
+  background:white;
+  width:100%;
+  max-width:420px;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  text-align:center;
+}
+.logo{
+  width:75px;
+  height:75px;
+  background:#f3bd42;
+  color:#09234a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  font-weight:bold;
+  margin:0 auto 15px;
+}
+h1{color:#102d55;font-size:25px;margin:10px 0}
+.subtitle{color:#68758a;font-size:14px;margin-bottom:25px}
+label{
+  display:block;
+  text-align:left;
+  color:#263b59;
+  font-weight:bold;
+  margin:15px 0 7px;
+}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ccd5e1;
+  border-radius:9px;
+  font-size:16px;
+}
+input:focus{outline:2px solid #f3bd42;border-color:#164b83}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:0;
+  border-radius:9px;
+  background:#f3bd42;
+  color:#102d55;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#e5aa26}
+.forgot{display:block;margin-top:20px;color:#164b83;text-decoration:none}
+.forgot:hover{text-decoration:underline}
+.home{display:block;margin-top:22px;color:#68758a;text-decoration:none;font-size:14px}
+.message{margin-top:15px;color:#c62828;font-size:14px}
+.note{font-size:12px;color:#8791a0;margin-top:25px;line-height:1.5}
+</style>
+</head>
+<body><div class="login-box">
+  <div class="logo">RCA</div>  <h1>Admin Login</h1>
+  <p class="subtitle">Royal Crest Academy, Lagos</p>  <form id="loginForm">
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter admin username" required><label for="password">Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<button type="submit">Login to Dashboard</button>
+
+  </form>  <div id="message" class="message"></div><a class="forgot" href="forgot-password.html">Forgot password?</a>
+<a class="home" href="index.html">← Back to Homepage</a>
+
+  <p class="note">
+    Royal Crest Academy School Management Portal<br>
+    © 2026 All Rights Reserved
+  </p>
+</div><script>
+const DEFAULT_PASSWORD = "admin2026";
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const savedPassword = localStorage.getItem("rca_admin_password") || DEFAULT_PASSWORD;
+
+  if (username === "admin" && password === savedPassword) {
+    sessionStorage.setItem("rca_admin_logged_in", "true");
+    window.location.href = "admin-dashboard.html";
+  } else {
+    document.getElementById("message").textContent =
+      "Incorrect username or password. Please try again.";
+  }
+});
+</script></body>
+  </html>
